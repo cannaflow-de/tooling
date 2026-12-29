@@ -9,7 +9,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/cannaflow-de/tooling.git",
+        "url": "git+https://github.com/cannaflow-de/tooling.git",
         "directory": "packages/tsconfig"
     },
     "files": [
