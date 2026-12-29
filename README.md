@@ -8,6 +8,7 @@ This repository contains **generic engineering tooling only** (no product/domain
 
 | Package                                                | Purpose                                                                                                                                     |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@cannaflow/changelog`](./packages/changelog)         | Shared changelog fragment CLI (`cannaflow-changelog`) with pull request policy enforcement and release generation                           |
 | [`@cannaflow/oxlint-config`](./packages/oxlint-config) | Shared `oxlint` presets (`base`, `react`, `nextjs`, `prisma`) and generic custom rules (`no-restricted-syntax`, `no-inline-transition-all`) |
 | [`@cannaflow/oxfmt-config`](./packages/oxfmt-config)   | Shared `oxfmt` defaults and `defineConfig()` helper                                                                                         |
 | [`@cannaflow/tsconfig`](./packages/tsconfig)           | Shared strict TypeScript presets (`base`, `node`, `react`, `nextjs`)                                                                        |
@@ -73,7 +74,27 @@ pnpm add -D typescript @cannaflow/tsconfig
 
 Available presets: `base.json`, `node.json`, `react.json`, `nextjs.json`.
 
-### 4. Shared Renovate preset
+### 4. `@cannaflow/changelog`
+
+```bash
+pnpm add -D @cannaflow/changelog
+```
+
+Add `cannaflow-changelog.json` to the repository root:
+
+```json
+{
+    "areas": ["Webshop", "Admin", "Orders"],
+    "changelogPath": "CHANGELOG.md",
+    "fragmentsPath": "changelog.d",
+    "skipLabel": "skip-changelog",
+    "releaseLabel": "release"
+}
+```
+
+Run `cannaflow-changelog add`, `cannaflow-changelog check`, or `cannaflow-changelog release`. See [`packages/changelog/README.md`](./packages/changelog/README.md) for full CLI options.
+
+### 5. Shared Renovate preset
 
 `renovate.json`:
 
@@ -96,11 +117,13 @@ npm requires a package to exist before Trusted Publishing can be attached to it:
 
 1. Publish `0.1.0` once locally after `npm login`:
     ```bash
+    pnpm build
+    pnpm --filter @cannaflow/changelog publish --access public --no-git-checks
     pnpm --filter @cannaflow/oxlint-config publish --access public --no-git-checks
     pnpm --filter @cannaflow/oxfmt-config publish --access public --no-git-checks
     pnpm --filter @cannaflow/tsconfig publish --access public --no-git-checks
     ```
-2. On npmjs.org, open each package's **Settings → Trusted Publisher → GitHub Actions** and configure:
+2. On npmjs.org, open each package's **Settings → Trusted Publisher → GitHub Actions** (e.g. `https://www.npmjs.com/package/@cannaflow/changelog/access`) and configure:
     - Organization / user: `cannaflow-de`
     - Repository: `tooling`
     - Workflow filename: `publish.yml`

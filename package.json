@@ -5,11 +5,13 @@
     "type": "module",
     "packageManager": "pnpm@11.2.0+sha512.cdd7e34ea0d237bed3fa89e633185027e3ecdad98ce7453032f4d4d83c10cb7b85b9afe8534048ab0a3cc10228bdd5e32f5f622d05d66e58f46177fe5601eab1",
     "scripts": {
+        "build": "pnpm -r --if-present build",
+        "typecheck": "pnpm -r --if-present typecheck",
         "lint": "oxlint --report-unused-disable-directives-severity=error .",
         "format:check": "oxfmt -c oxfmt.config.mjs --check .",
         "format": "oxfmt -c oxfmt.config.mjs --write .",
-        "test": "node --test ./test/*.test.mjs",
-        "verify": "pnpm lint && pnpm format:check && pnpm test"
+        "test": "node --test ./test/*.test.mjs ./packages/*/test/*.test.mjs",
+        "verify": "pnpm build && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test"
     },
     "devDependencies": {
         "@cannaflow/oxfmt-config": "workspace:*",

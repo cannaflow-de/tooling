@@ -1,0 +1,45 @@
+{
+    "name": "@cannaflow/changelog",
+    "version": "0.1.0",
+    "description": "Shared changelog fragment CLI with pull request policy enforcement and release generation for Cannaflow repositories",
+    "license": "MIT",
+    "type": "module",
+    "bin": {
+        "cannaflow-changelog": "dist/cli.js"
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/cannaflow-de/tooling.git",
+        "directory": "packages/changelog"
+    },
+    "engines": {
+        "node": ">=20.9.0"
+    },
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "test": "node --test ./test/*.test.mjs",
+        "prepack": "tsup"
+    },
+    "devDependencies": {
+        "@cannaflow/tsconfig": "workspace:*",
+        "@types/node": "24.19.5",
+        "tsup": "8.5.1",
+        "typescript": "5.9.3"
+    }
+}

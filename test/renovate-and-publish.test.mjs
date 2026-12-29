@@ -38,11 +38,12 @@ describe('renovate/default.json', () => {
 });
 
 describe('scripts/publish-changed.mjs', () => {
-    test('listPublishablePackages -> finds all three @cannaflow/* packages', () => {
+    test('listPublishablePackages -> finds all four @cannaflow/* packages', () => {
         const pkgs = listPublishablePackages(resolve(repoRoot, 'packages'));
         assert.deepEqual(
             pkgs.map((pkg) => pkg.name),
             [
+                '@cannaflow/changelog',
                 '@cannaflow/oxfmt-config',
                 '@cannaflow/oxlint-config',
                 '@cannaflow/tsconfig',
@@ -84,10 +85,11 @@ describe('scripts/publish-changed.mjs', () => {
             log: () => undefined,
         });
         assert.deepEqual(publishedNames, [
+            '@cannaflow/changelog',
             '@cannaflow/oxlint-config',
             '@cannaflow/tsconfig',
         ]);
         assert.equal(result.skipped.length, 1);
-        assert.equal(result.published.length, 2);
+        assert.equal(result.published.length, 3);
     });
 });
