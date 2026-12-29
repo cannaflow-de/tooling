@@ -1,0 +1,44 @@
+{
+    "name": "@cannaflow/oxlint-config",
+    "version": "0.1.0",
+    "description": "Shared oxlint presets and generic custom rules for Cannaflow repositories",
+    "license": "MIT",
+    "type": "module",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/cannaflow-de/tooling.git",
+        "directory": "packages/oxlint-config"
+    },
+    "files": [
+        "base.json",
+        "react.json",
+        "nextjs.json",
+        "prisma.json",
+        "plugin.mjs",
+        "rules/"
+    ],
+    "exports": {
+        "./base.json": "./base.json",
+        "./react.json": "./react.json",
+        "./nextjs.json": "./nextjs.json",
+        "./prisma.json": "./prisma.json",
+        "./plugin": "./plugin.mjs",
+        "./plugin.mjs": "./plugin.mjs"
+    },
+    "dependencies": {
+        "eslint-plugin-simple-import-sort": "13.0.0",
+        "eslint-plugin-unused-imports": "^4.1.4"
+    },
+    "peerDependencies": {
+        "oxlint": ">=1.50.0"
+    },
+    "peerDependenciesMeta": {
+        "oxlint-tsgolint": {
+            "optional": true
+        }
+    }
+}

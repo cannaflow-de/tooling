@@ -1,0 +1,60 @@
+name: Publish packages
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - 'packages/**'
+            - 'scripts/publish-changed.mjs'
+            - '.github/workflows/publish.yml'
+    workflow_dispatch:
+        inputs:
+            dry-run:
+                description: Validate and simulate publishing without uploading to npm
+                type: boolean
+                required: false
+                default: false
+
+permissions:
+    contents: read
+    id-token: write
+
+concurrency:
+    group: publish-npm-packages
+    cancel-in-progress: false
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+              with:
+                  persist-credentials: false
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+
+            - name: Setup Node.js
+              uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version-file: '.nvmrc'
+                  registry-url: 'https://registry.npmjs.org'
+                  cache: 'pnpm'
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Verify before publishing
+              run: pnpm verify
+
+            - name: Publish changed packages via npm Trusted Publishing (OIDC)
+              env:
+                  DRY_RUN: ${{ inputs.dry-run }}
+              run: |
+                  if [[ "$DRY_RUN" == "true" ]]; then
+                    node scripts/publish-changed.mjs --dry-run
+                  else
+                    node scripts/publish-changed.mjs
+                  fi
