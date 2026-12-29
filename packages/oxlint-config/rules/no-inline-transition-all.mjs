@@ -1,6 +1,6 @@
 import {collectStaticStringNodes, getPropertyKeyName} from './ast-utils.mjs';
 
-const TRANSITION_ALL_RE = /(?:^|,)\s*all(?:\s|,|$)/i;
+const TRANSITION_ALL_RE = /(?:^|[\s,])all(?=$|[\s,])/i;
 
 /** @type {import('eslint').Rule.RuleModule} */
 export default {

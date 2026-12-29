@@ -69,7 +69,7 @@ describe('@cannaflow/oxlint-config', () => {
         assert.match(dirty.output, /unused-imports\(no-unused-imports\)/);
     });
 
-    test('react.json -> catches inline transition: all and allows specific properties', () => {
+    test('react.json -> catches inline transition: all (including trailing, computed key) and ignores && left operand', () => {
         const bad = runOxlint(
             {extends: [join(pkgDir, 'react.json')]},
             {
@@ -84,12 +84,29 @@ describe('@cannaflow/oxlint-config', () => {
         assert.equal(bad.ok, false);
         assert.match(bad.output, /cannaflow\(no-inline-transition-all\)/);
 
+        const badTrailing = runOxlint(
+            {extends: [join(pkgDir, 'react.json')]},
+            {
+                'bad-trailing.tsx': [
+                    'export function Box() {',
+                    "    return <div style={{['transition']: '200ms ease all'}} />;",
+                    '}',
+                    '',
+                ].join('\n'),
+            },
+        );
+        assert.equal(badTrailing.ok, false);
+        assert.match(
+            badTrailing.output,
+            /cannaflow\(no-inline-transition-all\)/,
+        );
+
         const good = runOxlint(
             {extends: [join(pkgDir, 'react.json')]},
             {
                 'good.tsx': [
-                    'export function Box() {',
-                    "    return <div style={{transition: 'opacity 200ms ease'}} />;",
+                    'export function Box({mode}: {mode: string}) {',
+                    "    return <div style={{transition: mode === 'all' && 'opacity 200ms ease'}} />;",
                     '}',
                     '',
                 ].join('\n'),

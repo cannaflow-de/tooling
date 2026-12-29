@@ -1,5 +1,6 @@
 export type OxfmtOverride = {
     files: string[];
+    excludeFiles?: string[];
     options: Record<string, unknown>;
 };
 
@@ -12,7 +13,7 @@ export type OxfmtConfig = {
     singleQuote?: boolean;
     bracketSpacing?: boolean;
     trailingComma?: 'all' | 'es5' | 'none';
-    sortPackageJson?: boolean;
+    sortPackageJson?: boolean | {sortScripts?: boolean};
     overrides?: OxfmtOverride[];
     ignorePatterns?: string[];
     [key: string]: unknown;

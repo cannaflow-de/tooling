@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {describe, test} from 'node:test';
@@ -54,7 +54,7 @@ describe('@cannaflow/tsconfig', () => {
         }
     });
 
-    test('base.json -> enforces noUncheckedIndexedAccess', () => {
+    test('base.json -> enforces noUncheckedIndexedAccess and resolves exclude from consumer configDir', () => {
         const result = runTsc(
             'base.json',
             [
@@ -66,5 +66,27 @@ describe('@cannaflow/tsconfig', () => {
         );
         assert.equal(result.ok, false);
         assert.match(result.output, /TS2532|possibly 'undefined'/);
+
+        const dir = mkdtempSync(join(tmpdir(), 'cannaflow-tsconfig-exclude-'));
+        try {
+            writeFileSync(
+                join(dir, 'tsconfig.json'),
+                JSON.stringify({extends: join(pkgDir, 'base.json')}),
+            );
+            writeFileSync(join(dir, 'index.ts'), 'export const ok = 1;\n');
+            mkdirSync(join(dir, 'dist'), {recursive: true});
+            writeFileSync(
+                join(dir, 'dist/broken.ts'),
+                'export const bad: number = "not-a-number";\n',
+            );
+            assert.doesNotThrow(() =>
+                execFileSync(tscBin, ['-p', join(dir, 'tsconfig.json')], {
+                    cwd: dir,
+                    stdio: ['ignore', 'pipe', 'pipe'],
+                }),
+            );
+        } finally {
+            rmSync(dir, {recursive: true, force: true});
+        }
     });
 });

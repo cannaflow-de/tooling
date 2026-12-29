@@ -1,11 +1,18 @@
 // Shared ESTree/TSESTree helpers for generic oxlint rules.
 
 export const getPropertyKeyName = (keyNode, computed) => {
-    if (!keyNode || computed) return undefined;
-    if (keyNode.type === 'Identifier') return keyNode.name;
+    if (!keyNode) return undefined;
     if (keyNode.type === 'Literal' && typeof keyNode.value === 'string') {
         return keyNode.value;
     }
+    if (
+        keyNode.type === 'TemplateLiteral' &&
+        keyNode.expressions.length === 0 &&
+        keyNode.quasis.length === 1
+    ) {
+        return keyNode.quasis[0].value.cooked;
+    }
+    if (!computed && keyNode.type === 'Identifier') return keyNode.name;
     return undefined;
 };
 
@@ -68,7 +75,13 @@ export const collectStaticStringNodes = (
         return results;
     }
     if (node.type === 'LogicalExpression') {
-        collectStaticStringNodes(node.left, {includeDynamicTemplates}, results);
+        if (node.operator !== '&&') {
+            collectStaticStringNodes(
+                node.left,
+                {includeDynamicTemplates},
+                results,
+            );
+        }
         collectStaticStringNodes(
             node.right,
             {includeDynamicTemplates},
