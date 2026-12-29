@@ -60,15 +60,9 @@ export async function publishChangedPackages({
     dryRun = false,
     fetchImpl = fetch,
     runPublish = (pkg) => {
-        const args = [
-            'publish',
-            '--no-git-checks',
-            '--access',
-            'public',
-            '--provenance',
-        ];
+        const args = ['publish', '--access', 'public', '--provenance'];
         if (dryRun) args.push('--dry-run');
-        execFileSync('pnpm', args, {cwd: pkg.dir, stdio: 'inherit'});
+        execFileSync('npm', args, {cwd: pkg.dir, stdio: 'inherit'});
     },
     log = console.log,
 }) {
