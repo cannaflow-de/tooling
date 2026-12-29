@@ -1,0 +1,20 @@
+{
+    "jsPlugins": ["./plugin.mjs"],
+    "rules": {
+        "cannaflow/no-restricted-syntax": [
+            "error",
+            {
+                "selector": ":matches(TSAsExpression, TSTypeAssertion) > TSAnyKeyword, :matches(TSAsExpression, TSTypeAssertion) > .typeAnnotation TSAnyKeyword",
+                "message": "Narrow unknown input or use the declared type instead of asserting `as any`."
+            },
+            {
+                "selector": "CallExpression[callee.property.name=/^(create|createMany|createManyAndReturn)$/] > ObjectExpression > Property[key.name='data'] > ObjectExpression > SpreadElement",
+                "message": "Write every column explicitly in Prisma create({ data }) instead of spreading an object."
+            },
+            {
+                "selector": "CallExpression[callee.property.name=/^(createMany|createManyAndReturn)$/] > ObjectExpression > Property[key.name='data'] > ArrayExpression > ObjectExpression > SpreadElement",
+                "message": "Write every column explicitly in Prisma createMany({ data }) instead of spreading an object."
+            }
+        ]
+    }
+}

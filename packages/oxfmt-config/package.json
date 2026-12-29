@@ -1,0 +1,31 @@
+{
+    "name": "@cannaflow/oxfmt-config",
+    "version": "0.1.0",
+    "description": "Shared oxfmt formatting configuration for Cannaflow repositories",
+    "license": "MIT",
+    "type": "module",
+    "main": "./index.mjs",
+    "types": "./index.d.ts",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/cannaflow-de/tooling.git",
+        "directory": "packages/oxfmt-config"
+    },
+    "files": [
+        "index.mjs",
+        "index.d.ts"
+    ],
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.mjs"
+        }
+    },
+    "peerDependencies": {
+        "oxfmt": ">=0.40.0"
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "name": "@cannaflow/tsconfig",
+    "version": "0.1.0",
+    "description": "Shared strict TypeScript presets for Cannaflow repositories",
+    "license": "MIT",
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/cannaflow-de/tooling.git",
+        "directory": "packages/tsconfig"
+    },
+    "files": [
+        "base.json",
+        "node.json",
+        "react.json",
+        "nextjs.json"
+    ],
+    "exports": {
+        "./base.json": "./base.json",
+        "./node.json": "./node.json",
+        "./react.json": "./react.json",
+        "./nextjs.json": "./nextjs.json"
+    }
+}

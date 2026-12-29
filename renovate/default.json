@@ -1,0 +1,84 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended",
+        "security:minimumReleaseAgeNpm",
+        "helpers:pinGitHubActionDigestsToSemver"
+    ],
+    "timezone": "Europe/Berlin",
+    "schedule": ["* 0-8 * * 1"],
+    "updateNotScheduled": true,
+    "rebaseWhen": "conflicted",
+    "prConcurrentLimit": 5,
+    "labels": ["dependencies", "skip-changelog"],
+    "osvVulnerabilityAlerts": true,
+    "vulnerabilityAlerts": {
+        "addLabels": ["security"],
+        "minimumReleaseAge": "3 days"
+    },
+    "packageRules": [
+        {
+            "description": "Auto-propagate shared Cannaflow tooling packages immediately and auto-merge once CI passes.",
+            "matchManagers": ["npm"],
+            "matchPackagePrefixes": ["@cannaflow/"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "schedule": ["at any time"],
+            "minimumReleaseAge": "0 days",
+            "groupName": "Cannaflow tooling",
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": true
+        },
+        {
+            "description": "Auto-propagate Cannaflow shared GitHub Actions SHA updates and auto-merge once CI passes.",
+            "matchManagers": ["github-actions"],
+            "matchPackagePrefixes": ["cannaflow-de/github-actions"],
+            "matchUpdateTypes": ["minor", "patch", "digest"],
+            "schedule": ["at any time"],
+            "groupName": "Cannaflow GitHub Actions",
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": true
+        },
+        {
+            "description": "One weekly PR for routine runtime updates so the queue stays small.",
+            "matchManagers": ["npm"],
+            "matchDepTypes": [
+                "dependencies",
+                "optionalDependencies",
+                "peerDependencies",
+                "pnpm-workspace.overrides"
+            ],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "non-major runtime dependencies"
+        },
+        {
+            "matchManagers": ["npm"],
+            "matchDepTypes": ["devDependencies"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "non-major dev dependencies"
+        },
+        {
+            "description": "Major upgrades and package swaps wait on the Dependency Dashboard until approved.",
+            "matchUpdateTypes": ["major", "replacement"],
+            "dependencyDashboardApproval": true
+        },
+        {
+            "description": "Security floors kept inside the major requested by their parent; raise by hand.",
+            "matchDepTypes": ["pnpm-workspace.overrides"],
+            "matchCurrentValue": "/^>=/",
+            "enabled": false
+        },
+        {
+            "description": "Terraform changes reach AWS only through a manual apply.",
+            "matchManagers": ["terraform"],
+            "dependencyDashboardApproval": true
+        },
+        {
+            "matchManagers": ["github-actions"],
+            "matchDepTypes": ["action"],
+            "matchUpdateTypes": ["minor", "patch", "digest"],
+            "groupName": "GitHub Actions"
+        }
+    ]
+}
