@@ -34,7 +34,7 @@ jobs:
             - name: Install dependencies
               run: pnpm install --frozen-lockfile
 
-            - name: Run lint, format check, and tests
+            - name: Run build, typecheck, lint, format check, and tests
               run: pnpm verify
 
             - name: Lint GitHub Actions workflows
